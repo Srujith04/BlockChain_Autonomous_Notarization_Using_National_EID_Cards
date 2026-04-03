@@ -1,0 +1,364 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IDVault Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}" />
+    <style>
+        * {
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .card-clickable {
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            min-height: 100px; /* Adjust height */
+            border-radius: 15px; /* Rounded corners */
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .card-click{
+            background-color: aliceblue;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 7px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .card-click:hover,.card-clickable:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="bg-dark text-white sidebar d-flex flex-column min-vh-100 position-fixed" style="width: 16.6667%;">
+            <div class="text-center pt-3">
+                {% if request.user.profile.profile_picture %}
+                    <img src="{{ request.user.profile.profile_picture.url }}" alt="Profile Picture" class="img-fluid rounded-circle mb-3" width="100" />
+                {% else %}
+                    <img src="{% static 'images/default-user.png' %}" alt="Default Profile" class="img-fluid rounded-circle mb-3" width="100" />
+                {% endif %}
+                <h5>{{ request.user.profile.name }}</h5>
+                <p>{{ request.user.email }}</p>
+                <ul class="nav flex-column mt-3">
+                    <button class="btn custom-edit-btn " onclick="openModal()">Edit Profile</button>
+                    <li class="nav-item"><a class="nav-link text-white" href="#" data-section="dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#" data-section="add">Add Notary</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#" data-section="delete">Delete Notary</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#" data-section="verify">Verify Record</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'logout' %}">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" style="margin-left: 16.6667%; margin-right: 300px;">
+            <div class="pt-3 pb-2 mb-4 border-bottom">
+                <h2>IDVault Dashboard</h2>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row mb-4 text-center">
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white card-clickable">
+                        <div class="card-body">
+                            <h5>Total Notaries</h5>
+                            <p>{{ total }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-success text-white card-clickable">
+                        <div class="card-body">
+                            <h5>Verified</h5>
+                            <p>{{ verified }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-dark card-clickable">
+                        <div class="card-body">
+                            <h5>Pending</h5>
+                            <p>{{ pending }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Section -->
+            <div id="dynamic-section" class="mb-5">
+                <h4 class="mt-3">Added Notary Documents</h4>
+                <div id="notary-docs">
+                    {% for doc in documents %}
+                    <div class="card mb-3">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <span><strong>{{ doc.file }}</strong></span>
+                            <button class="btn btn-sm btn-outline-info" onclick="toggleDetails('doc{{ forloop.counter }}')">More Details</button>
+                        </div>
+                        <div id="details-doc{{ forloop.counter }}" class="p-3 border-top d-none">
+                            <p><strong>PIN:</strong> {{ doc.pin }}</p>
+                            <p><strong>Hash:</strong> {{ doc.file_hash }}</p>
+                            <p><strong>Uploaded At:</strong> {{ doc.timestamp }}</p>
+                            <p><strong>Status:</strong> {{ doc.status }}</p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p>No notary documents found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <div class="bg-white border-start shadow p-3 d-flex flex-column justify-content-between position-fixed end-0 min-vh-100" style="width: 300px; top: 0;">
+            <div class="text-align mb-3">
+                <h3>User Details:</h3>
+                <div class="border-top pt-3">
+                <div class="card text-gray-600 card-click"><p class="text-sm text-gray-600 text-align">👤 UserName: {{ profile.name }}</p></div>
+                <div class="card text-gray-600 card-click"><p class="text-sm text-gray-600 text-align">📧 Mail ID: {{ request.user.email }}</p></div>
+                <div class="card text-gray-600 card-click"><p class="text-sm text-gray-600 text-align">📞 Phone Number:    {{ profile.phone }}</p></div>
+                <div class="card text-gray-600 card-click"><p class="text-sm text-gray-600 text-align">🆔 Aadhaar Number:  {{ profile.aadhaar }}</p></div>
+                <div class="card text-gray-600 card-click"><p class="text-sm text-gray-600 text-align">🏠 Address:         {{ profile.address }}</p></div>
+                </div>
+            </div>
+            <div class="border-top pt-3">
+                <h6 class="text-center">Activity Calendar</h6>
+                <form method="get" class="mt-2">
+                    <input type="date" name="filter_date" class="form-control" onchange="this.form.submit()" value="{{ request.GET.filter_date }}">
+                </form>
+            </div>
+        </div>
+
+<!-- Profile Edit Modal -->
+<div id="profileModal" class="modal" tabindex="-1" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+            <form method="POST" action="{% url 'edit_profile' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Profile</h5>
+                    <button type="button" class="btn-close" onclick="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="name">Name</label>
+                        <input type="text" class="form-control" name="name" value="{{ request.user.profile.name }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="profile_picture">Profile Picture</label>
+                        <input type="file" class="form-control" name="profile_picture">
+                    </div>
+                    <div class="mb-3">
+                        <label>Phone</label>
+                        <input type="text" name="phone" value="{{ profile.phone }}" required class="form-input w-full" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Aadhaar Number</label>
+                        <input type="text" name="aadhaar" value="{{ profile.aadhaar }}" required class="form-input w-full" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Address</label>
+                        <input type="text" name="address" value="{{ profile.address }}" required class="form-input w-full" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<!-- Scripts -->
+<script>
+    function toggleDetails(id) {
+        const section = document.getElementById(`details-${id}`);
+        section.classList.toggle('d-none');
+    }
+
+    function openModal() {
+        document.getElementById("profileModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("profileModal").style.display = "none";
+    }
+
+    const navItems = document.querySelectorAll('.nav-link[data-section]');
+    const section = document.getElementById('dynamic-section');
+
+    function getCSRFToken() {
+        let cookieValue = null;
+        const name = 'csrftoken';
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener('click', function (e) {
+            e.preventDefault();
+            const sectionType = this.getAttribute('data-section');
+
+            if (sectionType === "dashboard") {
+                location.reload();
+            }
+
+            if (sectionType === "add") {
+                section.innerHTML = `
+                    <h4 class="mt-3">Add Notary</h4>
+                    <form id="add-notary-form" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="${getCSRFToken()}" />
+                        <div class="mb-3">
+                            <label for="pin" class="form-label">Digital PIN</label>
+                            <input type="text" class="form-control" id="pin" name="pin" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="document" class="form-label">Upload Document</label>
+                            <input type="file" class="form-control" id="document" name="document" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary">Notarize</button>
+                    </form>
+                    <div id="response-message" class="mt-3"></div>`;
+
+                document.getElementById('add-notary-form').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const formData = new FormData(this);
+
+                    fetch("{% url 'AddNotaryAction' %}", {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': getCSRFToken()
+                        },
+                        credentials: 'same-origin',
+                        body: formData
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            const responseMessage = document.getElementById('response-message');
+                            if (data.status === 'success') {
+                                responseMessage.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                                setTimeout(() => location.reload(), 1000);
+                            } else {
+                                responseMessage.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+            }
+
+            if (sectionType === "verify") {
+                section.innerHTML = `
+                    <h4 class="mt-3">Submit for Verification</h4>
+                    <form id="verify-form" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="${getCSRFToken()}" />
+                        <div class="mb-3">
+                            <label for="verify-pin" class="form-label">Enter Digital PIN</label>
+                            <input type="text" class="form-control" id="verify-pin" name="pin" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="verify-doc" class="form-label">Upload Document</label>
+                            <input type="file" class="form-control" id="verify-doc" name="document" required />
+                        </div>
+                        <button type="submit" class="btn btn-success">Submit for Verification</button>
+                    </form>
+                    <div id="verify-response" class="mt-3"></div>`;
+
+                document.getElementById('verify-form').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const formData = new FormData(this);
+
+                    fetch("{% url 'SubmitForVerification' %}", {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': getCSRFToken()
+                        },
+                        credentials: 'same-origin',
+                        body: formData
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            const msgDiv = document.getElementById('verify-response');
+                            if (data.status === 'success') {
+                                msgDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                                setTimeout(() => location.reload(), 1500);
+                            } else {
+                                msgDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+            }
+
+            if (sectionType === "delete") {
+                section.innerHTML = `
+                    <h4 class="mt-3">Delete Notarized Documents</h4>
+                    <div id="delete-docs">
+                        {% for doc in documents %}
+                        <div class="card mb-3">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <span>{{ doc.file }}</span>
+                                <form method="post" action="{% url 'delete_doc' doc.id %}">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="${getCSRFToken()}" />
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p>No notary documents to delete.</p>
+                        {% endfor %}
+                    </div>`;
+            }
+        });
+    });
+</script>
+    // Force show modal if profile is incomplete
+    {% if show_profile_modal %}
+    <script>
+    window.addEventListener("load", function () {
+        openModal();
+
+        const modal = document.getElementById("profileModal");
+
+        // Prevent closing when clicking outside the modal
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) {
+                e.stopPropagation();
+                e.preventDefault();
+            }
+        });
+
+        // Hide close button
+        const closeBtn = modal.querySelector(".btn-close");
+        if (closeBtn) {
+            closeBtn.style.display = "none";
+        }
+    });
+</script>
+    {% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

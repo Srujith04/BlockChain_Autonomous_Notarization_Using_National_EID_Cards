@@ -1,0 +1,234 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+<link rel="stylesheet" href="{% static 'signup.css' %}">
+</head>
+<body>
+
+  <!-- Header Bar -->
+  <header>
+    <div class="logo">IDVAULT</div>
+    <nav>
+      <a href="{% url 'index' %}" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="{% url 'VerifierLogin' %}" class="nav-link">Verifier Login</a>
+    </nav>
+  </header>
+
+  <!-- Signup Form -->
+  <div class="container">
+    <div class="left">
+      <div class="wave-container">
+        <!-- WAVE 1 -->
+        <svg class="wave wave1" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,100 C300,200 900,0 1200,100 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.08)" />
+        </svg>
+      
+        <!-- WAVE 2 -->
+        <svg class="wave wave2" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,120 C300,220 900,20 1200,120 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.1)" />
+        </svg>
+        <!-- WAVE 3 -->
+        <div class="wave wave3">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,140 C300,240 900,40 1200,140 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.12)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 4 -->
+        <div class="wave wave4">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,160 C300,260 900,60 1200,160 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.14)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 5 -->
+        <div class="wave wave5">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,180 C300,280 900,80 1200,180 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.16)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 6 -->
+        <div class="wave wave6">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,200 C300,300 900,100 1200,200 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.18)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 7 -->
+        <div class="wave wave7">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,160 C300,260 900,60 1200,160 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.2)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 8 -->
+        <div class="wave wave8">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,140 C300,240 900,40 1200,140 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.22)" />
+          </svg>
+        </div>
+      </div>
+      <h1>Create Account</h1>
+    </div>
+
+    <div class="right">
+      <h2>Sign Up</h2>
+      <p>Create your account by filling the details below.</p>
+      <form method="post" action="{% url 'SignupAction' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+        {% csrf_token %}
+        <input class="form-input" type="email" name="email" id="email" placeholder="Email Address" required>
+        <input class="form-input" type="password" name="password1" id="password" placeholder="Password" required>
+
+        <!-- Password Strength Bar -->
+        <div id="password-strength-bar" style="width: 100%; height: 6px; background-color: #e9edf7; border-radius: 6px; margin-top: 8px;">
+          <div id="password-strength" style="height: 100%; width: 0%; background-color: red; border-radius: 6px;"></div>
+        </div>
+
+        <input class="form-input" type="password" name="password2" id="confirm_password" placeholder="Confirm Password" required>
+
+        <div class="form-footer">
+          <label><input type="checkbox" id="terms"> I agree to the terms and conditions</label>
+        </div>
+        <button type="submit">Sign Up</button>
+        <div class="gmail-button" onclick="handleGmailSignup()" style="opacity: 0.6; cursor: not-allowed;">
+          <span class="material-icons">mail</span> Sign up with Gmail (Coming Soon)
+        </div>
+      </form>
+
+      <div class="signup">
+        Already have an account? <a href="{% url 'Login' %}">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Validation -->
+<script>
+  // Validate Form on Submit
+  function validateForm() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    const terms = document.getElementById('terms').checked;
+
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    // Email Validation
+    if (!emailPattern.test(email)) {
+      alert("Please enter a valid email address.");
+      return false;
+    }
+
+    // Password Validation
+    const passwordStrength = checkPasswordStrength(password);
+    if (passwordStrength < 60) {
+      alert("Password is too weak. It must have at least 60% strength.");
+      return false;
+    }
+
+    if (password.length <= 6 && password.length>12) {
+      alert("Password must be at least 6 characters.");
+      return false;
+    }
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match.");
+      return false;
+    }
+
+    if (!terms) {
+      alert("Please agree to the terms and conditions.");
+      return false;
+    }
+
+    return true;
+  }
+
+  // Check Password Strength
+  function checkPasswordStrength(password) {
+    let strength = 0;
+
+    // Regular expressions to check various password requirements
+    if (password.length >= 8) strength += 20; // Length
+    if (/[A-Z]/.test(password)) strength += 20; // Uppercase letter
+    if (/[a-z]/.test(password)) strength += 20; // Lowercase letter
+    if (/\d/.test(password)) strength += 20; // Number
+    if (/[^A-Za-z0-9]/.test(password)) strength += 20; // Special character
+
+    // Update the password strength bar in real-time
+    updatePasswordStrengthBar(strength);
+
+    return strength;
+  }
+
+  // Update Password Strength Bar
+  function updatePasswordStrengthBar(strength) {
+    const strengthBar = document.getElementById('password-strength');
+    const strengthText = document.getElementById('password-strength-text');
+
+    strengthBar.style.width = strength + '%';
+
+    // Set the color based on the password strength
+    if (strength < 40) {
+      strengthBar.style.backgroundColor = 'red';
+      strengthText.style.color = 'red';
+      strengthText.textContent = 'Password too weak';
+    } else if (strength < 60) {
+      strengthBar.style.backgroundColor = 'orange';
+      strengthText.style.color = 'orange';
+      strengthText.textContent = 'Password is weak';
+    } else if (strength < 80) {
+      strengthBar.style.backgroundColor = 'yellow';
+      strengthText.style.color = 'yellow';
+      strengthText.textContent = 'Password is good';
+    } else {
+      strengthBar.style.backgroundColor = 'green';
+      strengthText.style.color = 'green';
+      strengthText.textContent = 'Password is strong';
+    }
+  }
+
+  // Handle Gmail Signup (Placeholder)
+  function handleGmailSignup() {
+    alert("Google signup is currently disabled. Please use email/password signup.");
+  }
+
+  // Event listener for password input to check strength in real-time
+  document.getElementById('password').addEventListener('input', function() {
+    const password = this.value;
+    const passwordStrength = checkPasswordStrength(password);
+    updatePasswordStrengthBar(passwordStrength); // Update the strength bar immediately
+  });
+  
+  // Update file name display when user selects ID proof
+  const idInput = document.getElementById('id_proof');
+  const fileNameSpan = document.getElementById('file-name');
+  const fileLabel = document.querySelector('.file-label');
+  if (fileLabel) {
+    fileLabel.addEventListener('click', function(e){
+      e.preventDefault();
+      idInput.click();
+    });
+  }
+  if (idInput) {
+    idInput.addEventListener('change', function() {
+      if (this.files && this.files.length > 0) {
+        fileNameSpan.textContent = this.files[0].name;
+      } else {
+        fileNameSpan.textContent = 'No file chosen';
+      }
+    });
+  }
+</script>
+
+
+</body>
+</html>

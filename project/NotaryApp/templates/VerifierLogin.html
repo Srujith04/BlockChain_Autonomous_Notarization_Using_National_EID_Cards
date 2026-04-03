@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verifier Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'vlogin.css' %}">
+</head>
+<body>
+
+<header>
+  <div class="logo">IDVAULT</div>
+  <nav>
+    <a href="{% url 'index' %}" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="{% url 'VerifierLogin' %}" class="nav-link">Verifier Login</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="left">
+    <div class="wave-container">
+     <!-- WAVE 1 -->
+     <svg class="wave wave1" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,100 C300,200 900,0 1200,100 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.08)" />
+    </svg>
+  
+    <!-- WAVE 2 -->
+    <svg class="wave wave2" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,120 C300,220 900,20 1200,120 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.1)" />
+    </svg>
+    <!-- WAVE 3 -->
+    <div class="wave wave3">
+      <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,140 C300,240 900,40 1200,140 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.12)" />
+      </svg>
+    </div>
+
+    <!-- WAVE 4 -->
+    <div class="wave wave4">
+      <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,160 C300,260 900,60 1200,160 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.14)" />
+      </svg>
+    </div>
+
+    <!-- WAVE 5 -->
+    <div class="wave wave5">
+      <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,180 C300,280 900,80 1200,180 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.16)" />
+      </svg>
+    </div>
+
+    <!-- WAVE 6 -->
+    <div class="wave wave6">
+      <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,200 C300,300 900,100 1200,200 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.18)" />
+      </svg>
+    </div>
+
+    <!-- WAVE 7 -->
+    <div class="wave wave7">
+      <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,160 C300,260 900,60 1200,160 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.2)" />
+      </svg>
+    </div>
+
+    <!-- WAVE 8 -->
+    <div class="wave wave8">
+      <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,140 C300,240 900,40 1200,140 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.22)" />
+      </svg>
+    </div>
+    </div>
+    <h1>Verifier Portal</h1>
+  </div>
+
+  <div class="right">
+    <h2>Verifier Login</h2>
+    <p>Log in to verify notarized documents.</p>
+    <form method="post" action="{% url 'VerifierLoginAction' %}" autocomplete="off">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Email Address" required autocomplete="off">
+      <input type="password" name="password" placeholder="Password" required autocomplete="new-password">
+      <button type="submit">Login</button>
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>

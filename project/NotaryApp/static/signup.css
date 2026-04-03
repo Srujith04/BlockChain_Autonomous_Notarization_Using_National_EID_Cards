@@ -1,0 +1,254 @@
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, black, rgb(1, 1, 34), rgb(6, 6, 61));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      width: 100%;
+      background-color: white;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: rgb(6, 6, 61);
+    }
+
+    nav {
+      font-family: 'Times New Roman', Times, serif;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-link {
+      color: rgb(6, 6, 61);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: rgb(6, 6, 61);
+    }
+    .container {
+      display: flex;
+      width: 980px;
+      height: 520px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 40px auto;
+      background-color: #fff;
+    }
+
+    .left {
+      position: relative;
+      width: 50%;
+      background: linear-gradient(135deg, rgb(6, 6, 61), #4663b8 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 40px 18px; /* increased padding to ensure title is visible */
+    }
+
+    .left h1 {
+      font-size: 32px;
+      font-weight: 700;
+      z-index: 2;
+      margin: 0;
+      line-height: 1.05;
+      color: #fff;
+      transform: none; /* prevent accidental shift */
+    }
+
+  
+    .wave-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: auto;
+      animation: wave-animation 8s linear infinite;
+    }
+
+    @keyframes wave-animation {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .right {
+      width: 50%;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .right p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* Generic inputs */
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      padding: 12px 14px;
+      width: 100%;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #e1e6ef;
+      background: #fbfdff;
+      font-size: 14px;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2b5aa6;
+      box-shadow: 0 6px 18px rgba(43,90,166,0.08);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .right button {
+      padding: 12px;
+      background: linear-gradient(135deg, black, rgb(1, 1, 34), rgb(6, 6, 61));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease-in-out;
+      width: 100%; /* Ensures both buttons take full width */
+      align-items: center;
+      justify-content: center;
+      font-size: 14px; /* Ensure consistent text size */
+      transition: all 0.2s ease-in-out;
+    }
+
+    .right button:hover {
+      background: linear-gradient(135deg, rgb(6, 6, 61), #a770ef, #fdb99b);
+      transform: scale(1.02);
+    }
+
+    .gmail-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fff;
+      color: #444;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease-in-out;
+      width: 100%;
+    }
+
+    .gmail-button:hover {
+      background-color: #f5f5f5;
+      transform: scale(1.02);
+    }
+
+    .material-icons {
+      font-size: 20px;
+      margin-right: 8px;
+      color: #ea4335;
+    }
+
+    .signup {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    .signup a {
+      color: rgb(6, 6, 61);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+      }
+
+      .left,
+      .right {
+        width: 100%;
+        height: auto;
+      }
+
+      .left {
+        padding: 40px 0;
+      }
+
+      .left h1 {
+        font-size: 28px;
+      }
+    }
+
+    /* File input helper classes */
+    .file-wrapper{display:flex;align-items:center;gap:12px}
+    .file-label{display:inline-block;padding:10px 14px;border-radius:8px;background:#fff;border:1px dashed #dbe6fb;color:#11468a;cursor:pointer}
+    .file-name{font-size:13px;color:#556}
+    input[type="file"]{display:none}
+
+    /* Info note styling */
+    .info-note{background:#e8f4fd;padding:12px;border-radius:8px;margin-bottom:15px;font-size:13px;color:#0c5460;border-left:4px solid #17a2b8}

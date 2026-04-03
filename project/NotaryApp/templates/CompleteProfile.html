@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complete Your Profile - IDVAULT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'signup.css' %}">
+</head>
+<body>
+
+  <!-- Header Bar -->
+  <header>
+    <div class="logo">IDVAULT</div>
+    <nav>
+      <a href="{% url 'index' %}" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="{% url 'VerifierLogin' %}" class="nav-link">Verifier Login</a>
+    </nav>
+  </header>
+
+  <!-- Complete Profile Form -->
+  <div class="container">
+    <div class="left">
+      <div class="wave-container">
+        <!-- WAVE 1 -->
+        <svg class="wave wave1" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,100 C300,200 900,0 1200,100 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.08)" />
+        </svg>
+
+        <!-- WAVE 2 -->
+        <svg class="wave wave2" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,120 C300,220 900,20 1200,120 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.1)" />
+        </svg>
+        <!-- WAVE 3 -->
+        <div class="wave wave3">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,140 C300,240 900,40 1200,140 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.12)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 4 -->
+        <div class="wave wave4">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,160 C300,260 900,60 1200,160 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.14)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 5 -->
+        <div class="wave wave5">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,180 C300,280 900,80 1200,180 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.16)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 6 -->
+        <div class="wave wave6">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,200 C300,300 900,100 1200,200 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.18)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 7 -->
+        <div class="wave wave7">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,160 C300,260 900,60 1200,160 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.2)" />
+          </svg>
+        </div>
+
+        <!-- WAVE 8 -->
+        <div class="wave wave8">
+          <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,140 C300,240 900,40 1200,140 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.22)" />
+          </svg>
+        </div>
+      </div>
+      <h1>Complete Your Profile</h1>
+    </div>
+
+    <div class="right">
+      <h2>Complete Your Profile</h2>
+      <p>Please provide your personal information and upload ID proof to complete your account setup.</p>
+      <div class="info-note">
+        <strong>Note:</strong> Your Aadhaar number will be validated for format. For full verification, government API integration may be required in production.
+      </div>
+      <form method="post" action="{% url 'complete_profile' %}" enctype="multipart/form-data" onsubmit="return validateProfileForm()">
+        {% csrf_token %}
+        <input class="form-input" type="text" name="name" id="name" placeholder="Full Name" required>
+        <input class="form-input" type="tel" name="phone" id="phone" placeholder="Phone Number (10 digits)" required>
+        <textarea class="form-input" name="address" id="address" placeholder="Address" required></textarea>
+        <input class="form-input" type="text" name="aadhaar" id="aadhaar" placeholder="Aadhaar Number (12 digits)" maxlength="12" required>
+
+        <div class="file-wrapper">
+          <label for="id_proof" class="file-label">Choose ID proof</label>
+          <span class="file-name" id="file-name">No file chosen</span>
+        </div>
+        <input type="file" name="id_proof" id="id_proof" accept=".pdf,.jpg,.jpeg,.png" required>
+
+        <button type="submit">Complete Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS for file name display and validation -->
+  <script>
+    // File handling
+    const idInput = document.getElementById('id_proof');
+    const fileNameSpan = document.getElementById('file-name');
+    const fileLabel = document.querySelector('.file-label');
+    if (fileLabel) {
+      fileLabel.addEventListener('click', function(e){
+        e.preventDefault();
+        idInput.click();
+      });
+    }
+    if (idInput) {
+      idInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+          fileNameSpan.textContent = this.files[0].name;
+        } else {
+          fileNameSpan.textContent = 'No file chosen';
+        }
+      });
+    }
+
+    // Form validation
+    function validateProfileForm() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const aadhaar = document.getElementById('aadhaar').value.trim();
+      const idProof = document.getElementById('id_proof').files[0];
+
+      // Name validation
+      if (name.length < 2) {
+        alert("Please enter a valid full name (at least 2 characters).");
+        return false;
+      }
+
+      // Phone validation
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length !== 10) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+      }
+      if (!/^[6-9]/.test(phoneDigits)) {
+        alert("Phone number must start with 6, 7, 8, or 9.");
+        return false;
+      }
+
+      // Address validation
+      if (address.length < 10) {
+        alert("Please enter a complete address (at least 10 characters).");
+        return false;
+      }
+
+      // Aadhaar validation
+      const aadhaarDigits = aadhaar.replace(/\D/g, '');
+      if (aadhaarDigits.length !== 12) {
+        alert("Aadhaar number must be exactly 12 digits.");
+        return false;
+      }
+      if (!/^\d{12}$/.test(aadhaarDigits)) {
+        alert("Aadhaar number must contain only digits.");
+        return false;
+      }
+
+      // File validation
+      if (!idProof) {
+        alert("Please upload your ID proof document.");
+        return false;
+      }
+
+      const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+      if (!allowedTypes.includes(idProof.type)) {
+        alert("Please upload a valid file type (PDF, JPG, JPEG, or PNG).");
+        return false;
+      }
+
+      if (idProof.size > 5 * 1024 * 1024) { // 5MB limit
+        alert("File size must be less than 5MB.");
+        return false;
+      }
+
+      return true;
+    }
+
+    // Real-time formatting for phone and Aadhaar
+    document.getElementById('phone').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 10) value = value.slice(0, 10);
+      e.target.value = value;
+    });
+
+    document.getElementById('aadhaar').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 12) value = value.slice(0, 12);
+      e.target.value = value;
+    });
+  </script>
+
+</body>
+</html>

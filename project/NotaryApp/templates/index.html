@@ -1,0 +1,381 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+html, body {
+  overflow-x: hidden;
+  position: relative;
+  z-index: 0;
+}
+
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.714);
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: rgb(6, 6, 61);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-link {
+  color: rgb(6, 6, 61);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: rgb(6, 6, 61);
+}
+
+.hero {
+  background: url("{% static 'images/build.png' %}") center bottom / cover no-repeat;
+  color: white;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero h1, .hero p, .hero a {
+  z-index: 2;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background: white;
+  color: rgb(6, 6, 61);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.531);
+}
+
+.btn:hover {
+  background: rgb(6, 6, 61);
+  color: white;
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+#about {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#about p {
+  max-width: 800px;
+  margin: 20px auto;
+  line-height: 1.6;
+}
+
+.services {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.service-item {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.service-item:hover {
+  transform: translateY(-10px);
+}
+
+.service-item h3 {
+  margin-bottom: 15px;
+  color: #007bff;
+}
+
+footer {
+  background: rgb(6, 6, 61);
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+}
+
+/* Chatbot Floating Button */
+#chatbot-button {
+  position: fixed;
+  bottom: 15px;
+  right: 25px;
+  background-color: rgb(6, 6, 61);
+  color: white;
+  padding: 14px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.531);
+  transition: transform 0.2s;
+  z-index: 1001;
+}
+
+#chatbot-button:hover {
+  transform: scale(1.05);
+}
+
+#chat-popup {
+  position: fixed;
+  bottom: 90px;
+  right: 25px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 320px;
+  height: 480px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+#chat-popup header {
+  background: linear-gradient(135deg, rgb(6, 6, 61),rgb(7, 7, 84), #a770ef);
+  color: white;
+  font-weight: bold;
+  padding: 14px 16px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#chat-popup header span {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#chatbox {
+  flex: 1;
+  background: #f9f9f9;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  display: inline-block;
+  word-wrap: break-word;
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #d3551e,#fdb99b);
+  color: black;
+  border-bottom-right-radius: 0;
+}
+
+.chat-bot {
+  align-self: flex-start;
+  background: linear-gradient(135deg, rgb(6, 6, 61),rgb(7, 7, 84), #a770ef);
+  border-bottom-left-radius: 0;
+  color:aliceblue;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background: linear-gradient(135deg, rgb(6, 6, 61),rgb(7, 7, 84), #a770ef);
+  border-top: 1px solid #ddd;
+}
+
+#userInput {
+  flex: 1;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 14px;
+  color:aliceblue;
+  background: linear-gradient(135deg, black, rgb(1, 1, 34), rgb(6, 6, 61));
+  outline: none;
+}
+
+#chat-popup button {
+  background: linear-gradient(135deg, black, rgb(1, 1, 34), rgb(6, 6, 61));
+  border: none;
+  border-radius: 20px;
+  color: white;
+  padding: 10px 16px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">IDVAULT</div>
+    <nav>
+      <a href="{% url 'index' %}" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="{% url 'VerifierLogin' %}" class="nav-link">Verifier Login</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Welcome to IDVAULT</h1>
+    <p>Verify Anything. Trust Everything. All in One Vault.</p>
+    <a href="{% url 'Login' %}" class="btn">Get Started</a>
+  </div>
+
+  <section id="about">
+    <h2>About Our Platform</h2>
+    <p>We provide a one-stop solution that leverages advanced technologies to streamline document authentication, data management, and security for various industries.</p>
+    <img src="{% static 'images/about.jpg' %}" alt="About Image" style="max-width: 100%; border-radius: 10px; margin-top: 30px;">
+  </section>
+
+  <section id="services">
+    <h2 style="text-align: center;">Our Services</h2>
+    <div class="services">
+      <div class="service-item">
+        <h3>Blockchain Notarization</h3>
+        <p>Immutable document certification using smart contracts and Web3 technology.</p>
+      </div>
+      <div class="service-item">
+        <h3>Multi-role Access</h3>
+        <p>Separate login panels and dashboards for users and verifiers to ensure transparency and trust.</p>
+      </div>
+      <div class="service-item">
+        <h3>AI-Powered Validation</h3>
+        <p>Machine learning for identity prediction and pattern recognition in submissions.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>BLOCKCHAIN BASED NOTARIZATION SYSTEM USING NATIONAL EID CARD</p>
+  </footer>
+
+  <!-- 🔵 Floating Chat Button & Popup -->
+  <div id="chatbot-button" onclick="toggleChat()">💬 Chat</div>
+
+  <div id="chat-popup">
+    <header>
+      Need Help?
+      <span onclick="toggleChat()">✖</span>
+    </header>
+    <div id="chatbox"></div>
+    <div class="chat-input">
+      <input id="userInput" type="text" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const popup = document.getElementById("chat-popup");
+      popup.style.display = popup.style.display === "none" ? "flex" : "none";
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatbox = document.getElementById("chatbox");
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      // Append user message
+      chatbox.innerHTML += `<div class="chat-message chat-user">${userMsg}</div>`;
+      input.value = "";
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      try {
+        const res = await fetch("http://127.0.0.1:5001/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: userMsg }),
+        });
+
+        if (!res.ok) throw new Error("Failed to get a response");
+
+        const data = await res.json();
+        chatbox.innerHTML += `<div class="chat-message chat-bot">${data.reply}</div>`;
+        chatbox.scrollTop = chatbox.scrollHeight;
+      } catch (err) {
+        chatbox.innerHTML += `<div class="chat-message chat-bot">Sorry, couldn't connect to the chatbot server.</div>`;
+      }
+    }
+  </script>
+
+</body>
+</html>

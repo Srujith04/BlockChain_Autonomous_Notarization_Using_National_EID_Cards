@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'login.css' %}">
+  <style>
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 300px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal-content button {
+      background-color: #050824;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .forgot-password a {
+      color: #050824;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">IDVAULT</div>
+  <nav>
+    <a href="{% url 'index' %}" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About Us</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="{% url 'VerifierLogin' %}" class="nav-link">Verifier Login</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="left">
+    <div class="wave-container">
+      <svg viewBox="0 0 1200 200">
+        <path d="M0,100 C300,200 900,0 1200,100 L1200,200 L0,200 Z" fill="rgba(255, 255, 255, 0.1)"/>
+      </svg>
+    </div>
+    <h1>Welcome Back</h1>
+  </div>
+
+  <div class="right">
+    <h2>User Login</h2>
+    <p>Access your account below.</p>
+    <form method="post" action="{% url 'LoginAction' %}" autocomplete="off">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Email Address" required autocomplete="off">
+      <input type="password" name="password" placeholder="Password" required autocomplete="new-password">
+      <button type="submit">Login</button>
+      <div class="forgot-password">
+        <a onclick="openModal()">Forgot password?</a>
+      </div>
+
+      <div class="gmail-button" onclick="handleGmailLogin()" style="opacity: 0.6; cursor: not-allowed;">
+        <span class="material-icons">mail</span> Login with Gmail (Coming Soon)
+      </div>
+    </form>
+    <div class="signup">
+      Don't have an account? <a href="{% url 'Signup' %}">Sign up</a>
+    </div>
+  </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPwdModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3>Reset Password</h3>
+    <form method="POST" action="{% url 'reset_password_action' %}">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Enter Email" required>
+      <input type="password" name="new_password" placeholder="New Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Reset Password</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function handleGmailLogin() {
+    alert("Google login is currently disabled. Please use email/password login.");
+  }
+
+  function openModal() {
+    document.getElementById('forgotPwdModal').style.display = 'block';
+  }
+
+  function closeModal() {
+    document.getElementById('forgotPwdModal').style.display = 'none';
+  }
+
+  window.onclick = function(event) {
+    const modal = document.getElementById('forgotPwdModal');
+    if (event.target === modal) {
+      closeModal();
+    }
+  }
+</script>
+
+</body>
+</html>
