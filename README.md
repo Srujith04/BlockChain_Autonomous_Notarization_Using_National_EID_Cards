@@ -101,7 +101,7 @@ A notarization certificate is generated and the record is immutably stored on-ch
 | **Cryptography** | SHA-256 Hashing |
 | **Frontend** | HTML5, CSS3, JavaScript |
 | **Database** | MySQL / PostgreSQL |
-| **Dev Tools** | Ganache (local blockchain), MetaMask, Remix IDE |
+| **Dev Tools** | Ganache (local blockchain)|
 
 ---
 
