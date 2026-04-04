@@ -1,10 +1,10 @@
-# 🔗 Blockchain-Based Autonomous Notarization Using National EID Cards
+#  Blockchain-Based Autonomous Notarization Using National EID Cards
 
 > A secure, decentralized document notarization system leveraging Ethereum blockchain and National EID authentication to ensure tamper-proof, immutable record-keeping.
 
 ---
 
-## 📌 Table of Contents
+##  Table of Contents
 
 - [About the Project](#about-the-project)
 - [Features](#features)
@@ -17,7 +17,7 @@
 
 ---
 
-## 📖 About the Project
+##  About the Project
 
 Traditional document notarization processes are slow, paper-heavy, and prone to fraud. This project solves that by building a **fully autonomous notarization system** that:
 
@@ -30,21 +30,21 @@ No central authority. No paper. No fraud. Just trustless, verifiable notarizatio
 
 ---
 
-## ✨ Features
+##  Features
 
 | Feature | Description |
 |---------|-------------|
-| 🪪 **EID-Based Authentication** | PIN-based authorization tied to National EID for secure identity verification |
-| 🔐 **SHA-256 Hashing** | Every document is hashed before being stored — ensuring integrity |
-| ⛓️ **Blockchain Storage** | Document hashes stored on Ethereum smart contracts — tamper-proof and immutable |
-| 🔍 **Duplicate Detection** | Automatically detects and rejects previously notarized documents |
-| 📜 **Audit Trail** | Full history of notarized documents available on-chain |
-| 🌐 **Web Interface** | Clean, user-friendly interface for uploading and verifying documents |
-| 🔒 **Decentralized Verification** | Anyone can verify a document without relying on a central authority |
+|  **EID-Based Authentication** | PIN-based authorization tied to National EID for secure identity verification |
+|  **SHA-256 Hashing** | Every document is hashed before being stored — ensuring integrity |
+|  **Blockchain Storage** | Document hashes stored on Ethereum smart contracts — tamper-proof and immutable |
+|  **Duplicate Detection** | Automatically detects and rejects previously notarized documents |
+|  **Audit Trail** | Full history of notarized documents available on-chain |
+|  **Web Interface** | Clean, user-friendly interface for uploading and verifying documents |
+|  **Decentralized Verification** | Anyone can verify a document without relying on a central authority |
 
 ---
 
-## ⚙️ How It Works
+##  How It Works
 
 ```
 User uploads document
@@ -67,7 +67,7 @@ Already      Not Found
    └────────────┘
         │
         ▼
-Notarization Certificate Issued ✅
+Notarization Certificate Issued 
 ```
 
 ### Step-by-Step Flow
@@ -92,7 +92,7 @@ A notarization certificate is generated and the record is immutably stored on-ch
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|------------|
@@ -101,21 +101,21 @@ A notarization certificate is generated and the record is immutably stored on-ch
 | **Cryptography** | SHA-256 Hashing |
 | **Frontend** | HTML5, CSS3, JavaScript |
 | **Database** | MySQL / PostgreSQL |
-| **Dev Tools** | Ganache (local blockchain)|
+| **Dev Tools** | Ganache (local blockchain),Remix IDE|
 
 ---
 
-## 🚀 Installation & Setup
+##  Installation & Setup
 
 ### Prerequisites
 
 Make sure you have the following installed:
 
 - Python 3.8+
-- Node.js & npm
+- Web3.py(Block Chain Interaction)
 - Ganache (for local Ethereum blockchain)
-- MetaMask browser extension
-- MySQL or PostgreSQL
+- Solidity
+- MySQLite Database
 
 ---
 
@@ -155,7 +155,7 @@ GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 ```
 
-> ⚠️ **Never commit your `.env` file to GitHub!**
+> **Never commit your `.env` file to GitHub!**
 
 ### 5. Setup the Database
 
@@ -181,47 +181,30 @@ Visit: `http://127.0.0.1:8000`
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 > _Add your screenshots in a `/screenshots` folder and update the paths below_
 
 | Page | Preview |
 |------|---------|
-| 🏠 Home Page | ![Home](screenshots/home.png) |
-| 📤 Document Upload | ![Upload](screenshots/upload.png) |
-| ✅ Notarization Success | ![Success](screenshots/success.png) |
-| 🔍 Document Verification | ![Verify](screenshots/verify.png) |
-| 🪪 EID Authentication | ![EID](screenshots/eid_auth.png) |
+|  Home Page | ![Home](screenshots/home.png) |
+|  Document Upload | ![Upload](screenshots/upload.png) |
+|  Notarization Success | ![Success](screenshots/success.png) |
+|  Document Verification | ![Verify](screenshots/verify.png) |
+|  EID Authentication | ![EID](screenshots/eid_auth.png) |
 
 ---
 
-## 🔮 Future Scope
+##  Future Scope
 
-- **📱 Mobile Application** — Build a mobile app for on-the-go notarization using EID card NFC scanning
-- **🌍 Multi-Chain Support** — Extend beyond Ethereum to support Polygon, Hyperledger, and other blockchains for lower gas fees
-- **🤖 AI-Powered Document Verification** — Use OCR and AI to auto-extract and validate document metadata before notarization
-- **🏛️ Government Integration** — Integrate with official national EID databases for real-time identity verification
-- **📊 Analytics Dashboard** — Admin dashboard showing notarization statistics, usage trends, and audit logs
-- **🔏 Digital Signatures** — Add support for legally binding digital signatures alongside blockchain notarization
-- **☁️ IPFS Storage** — Store actual documents on IPFS (decentralized storage) with only the hash on-chain
-
----
-
-## 👨‍💻 Author
-
-**Kommu Srujith**
-B.Tech CSE (AI & ML) — CMR Technical Campus, Medchal
-
-- 📧 srujith.k04@gmail.com
-- 🔗 [LinkedIn](https://linkedin.com/in/srujithk)
-- 🐙 [GitHub](https://github.com/Srujith04)
+- ** Mobile Application** — Build a mobile app for on-the-go notarization using EID card NFC scanning
+- ** Multi-Chain Support** — Extend beyond Ethereum to support Polygon, Hyperledger, and other blockchains for lower gas fees
+- ** AI-Powered Document Verification** — Use OCR and AI to auto-extract and validate document metadata before notarization
+- ** Government Integration** — Integrate with official national EID databases for real-time identity verification
+- ** Analytics Dashboard** — Admin dashboard showing notarization statistics, usage trends, and audit logs
+- ** Digital Signatures** — Add support for legally binding digital signatures alongside blockchain notarization
+- ** IPFS Storage** — Store actual documents on IPFS (decentralized storage) with only the hash on-chain
 
 ---
 
-## 📄 License
 
-This project is for academic purposes. All rights reserved © 2024 Kommu Srujith.
-
----
-
-> ⭐ If you found this project useful, please consider giving it a star on GitHub!
